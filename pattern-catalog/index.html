@@ -1,191 +1,265 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WearVQA Pattern Atlas · Speech Agent + Vision Tool Calling</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f7fb">
+<title>WearVQA Pattern Tree · Speech Agent + Vision Tool Calling</title>
 <style>
-:root{--bg:#f5f7fb;--paper:#fff;--ink:#172235;--muted:#66758a;--line:#e3e9f1;--blue:#315fce;--blue2:#eaf0ff;--green:#16784e;--greenbg:#e8f6ee;--purple:#7050a8;--purplebg:#f2edfb;--amber:#946200;--amberbg:#fff5dc;--red:#ae3b37;--redbg:#fff0ed;--shadow:0 10px 28px rgba(28,43,67,.06)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif}
-header{background:linear-gradient(120deg,#101b30,#1d3155 68%,#284c83);color:#fff;padding:36px 22px 32px}
-.hero{max-width:1240px;margin:auto}.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#b9c9e6;font-weight:800}
-h1{font-size:clamp(28px,4vw,42px);line-height:1.13;letter-spacing:-.035em;margin:10px 0}.lead{font-size:15px;color:#d7e1f1;max-width:800px}
-.metrics{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.metric{min-width:132px;padding:10px 13px;border:1px solid #ffffff2c;background:#ffffff10;border-radius:12px}.metric b{font-size:23px;display:block}.metric span{font-size:11px;color:#cad7eb}
-main{max-width:1240px;margin:auto;padding:22px 18px 60px}
-.section{margin:22px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:12px}.section-head h2{margin:0;font-size:21px;letter-spacing:-.02em}.section-head p{margin:3px 0 0;color:var(--muted);font-size:12px}
-.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:17px}
-.callout{border-left:4px solid var(--blue);background:#edf3ff;border-radius:0 12px 12px 0;padding:13px 15px;color:#29446f}.callout strong{color:#193a73}
-.flow{display:grid;grid-template-columns:1fr 44px 1.25fr 44px 2.4fr;gap:8px;align-items:center}
-.flowbox{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff;min-height:90px}.flowbox strong{display:block;font-size:13px;margin-bottom:4px}.flowbox small{color:var(--muted);font-size:11px}.flowbox.base{background:var(--blue2);border-color:#cbd8fb}.flowbox.out{background:#f8faff}.arrow{text-align:center;font-size:24px;color:#8b9bb1}
-.branchgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.branch{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fbfcfe}.branch b{font-size:13px}.branch small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
-.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:99px;font-size:11px;font-weight:750;background:#eef2f7;color:#526176}.pill.green{background:var(--greenbg);color:var(--green)}.pill.blue{background:var(--blue2);color:var(--blue)}.pill.purple{background:var(--purplebg);color:var(--purple)}.pill.amber{background:var(--amberbg);color:var(--amber)}.pill.red{background:var(--redbg);color:var(--red)}
-.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:12px 0}.search{flex:1;min-width:220px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}.filter{border:1px solid var(--line);background:#fff;padding:9px 12px;border-radius:10px;font:inherit;color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.family{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);scroll-margin-top:18px}.family[hidden]{display:none}.familytop{display:flex;gap:12px;align-items:flex-start;padding:15px 16px 12px}.letter{width:42px;height:42px;border-radius:12px;background:#edf2fc;color:#244fba;display:grid;place-items:center;font-weight:900;font-size:19px;flex:none}.family h3{margin:0;font-size:16px}.familydesc{margin:3px 0 0;color:var(--muted);font-size:12px}.familymeta{margin-left:auto;white-space:nowrap}
-.subs{padding:0 16px 15px;display:grid;grid-template-columns:1fr 1fr;gap:8px}.sub{border:1px solid #e9edf3;border-radius:10px;padding:10px;background:#fcfdff}.subhead{display:flex;align-items:center;gap:7px;margin-bottom:4px}.code{font-weight:900;color:#244fba;font-size:12px}.sub strong{font-size:12px}.sub p{margin:0;color:#58677b;font-size:11px;line-height:1.5}.familyfoot{border-top:1px solid var(--line);padding:9px 16px;background:#fafbfd;color:var(--muted);font-size:11px}
-.details{display:flex;gap:9px;flex-wrap:wrap;margin-top:9px}.details span{font-size:11px;color:#526176;background:#f0f3f7;padding:4px 7px;border-radius:7px}
-.relations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.relation{padding:12px;border:1px solid var(--line);border-radius:11px;background:#fff}.relation b{display:block;margin-bottom:4px}.relation p{margin:0;color:var(--muted);font-size:12px}.pair{color:var(--blue);font-weight:850}
-.notincluded{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.notcard{padding:12px;border:1px dashed #d6dce5;border-radius:11px;background:#fbfcfd}.notcard b{display:block;font-size:12px}.notcard p{margin:4px 0 0;color:var(--muted);font-size:11px}
-.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.timeitem{padding:11px;border-radius:10px;background:#f7f9fc;border:1px solid var(--line)}.timeitem b{display:block;font-size:12px}.timeitem span{font-size:11px;color:var(--muted)}
-footer{max-width:1240px;margin:0 auto;padding:0 18px 30px;color:var(--muted);font-size:11px}
-@media(max-width:900px){.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);line-height:22px}.branchgrid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:700px){main{padding:14px 10px 40px}.grid,.relations{grid-template-columns:1fr}.subs{grid-template-columns:1fr}.notincluded{grid-template-columns:1fr}.timeline{grid-template-columns:repeat(2,1fr)}.familymeta{display:none}.section-head{align-items:start;flex-direction:column}}
+:root{--bg:#f5f7fb;--paper:#fff;--ink:#18243a;--muted:#63728a;--line:#dce4ef;--line2:#b9c9e2;--blue:#3267d6;--bluebg:#edf3ff;--purple:#7956ad;--purplebg:#f4effb;--amber:#a36c10;--amberbg:#fff6e5;--green:#17784e;--greenbg:#eaf7ef;--shadow:0 8px 26px rgba(26,45,78,.07)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif}
+header{background:linear-gradient(120deg,#111d33,#203a66 70%,#2d5590);color:white;padding:32px 22px 28px}
+.hero,main,footer{max-width:1380px;margin:0 auto}
+.hero{padding:0 6px}
+.eyebrow{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#bdcce5;font-weight:800}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.14;letter-spacing:-.035em;margin:9px 0}
+.lead{max-width:900px;color:#d9e3f3;font-size:14px}
+.metrics{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.metric{min-width:122px;padding:9px 13px;border:1px solid #ffffff30;background:#ffffff10;border-radius:11px}
+.metric b{display:block;font-size:22px;line-height:1.2}.metric span{font-size:11px;color:#d0dcef}
+main{padding:22px 20px 48px}
+.section{margin:18px 0 26px}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:12px}
+.sectionhead h2{font-size:20px;margin:0;letter-spacing:-.02em}.sectionhead p{font-size:12px;color:var(--muted);margin:3px 0 0}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+input,select,button{font:inherit}
+.search{flex:1;min-width:220px;border:1px solid var(--line);background:white;border-radius:10px;padding:10px 12px}
+.select,.action{border:1px solid var(--line);background:white;border-radius:10px;padding:9px 12px;color:var(--ink);cursor:pointer}
+.action:hover,.select:hover{border-color:#9bb1d5}
+.hint{font-size:11px;color:var(--muted);margin:0 0 10px}
+.treepanel{background:white;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);padding:18px;overflow:hidden}
+.treecanvas{position:relative;min-width:900px}
+.rootnode{position:absolute;z-index:2;left:0;top:50%;transform:translateY(-50%);width:174px;padding:17px 14px;text-align:center;border-radius:13px;background:linear-gradient(135deg,#3e73e3,#2856bd);color:white;box-shadow:0 7px 18px #315fce35}
+.rootnode strong{display:block;font-size:17px;letter-spacing:.01em}.rootnode small{display:block;margin-top:5px;color:#e2ebff;font-size:10px}
+.rootnode:after{content:"";position:absolute;left:100%;top:50%;width:46px;border-top:2px solid var(--line2)}
+.branches{position:relative;margin-left:220px;padding:6px 0 6px 28px}
+.branches:before{content:"";position:absolute;left:0;top:27px;bottom:27px;border-left:2px solid var(--line2)}
+.branch{position:relative;display:grid;grid-template-columns:255px minmax(0,1fr);gap:30px;padding:9px 0}
+.branch:before{content:"";position:absolute;left:-28px;top:34px;width:28px;border-top:2px solid var(--line2)}
+.family{align-self:start;position:relative;list-style:none}
+.family summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fbfcff;min-height:74px}
+.family summary::-webkit-details-marker{display:none}
+.family summary:after{content:"−";margin-left:auto;color:#8795aa;font-weight:800;font-size:17px;line-height:1}
+.family:not([open]) summary:after{content:"+"}
+.family summary:hover{border-color:#a9bcdf;background:#f8faff}
+.family .letter{display:grid;place-items:center;flex:none;min-width:36px;height:36px;padding:0 5px;border-radius:10px;background:var(--bluebg);color:#2c59b7;font-weight:900;font-size:14px}
+.family.purple .letter{background:var(--purplebg);color:var(--purple)}
+.family.amber .letter{background:var(--amberbg);color:var(--amber)}
+.family .fname{font-size:13px;font-weight:850;line-height:1.3}
+.family .fdesc{font-size:10.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+.family .status{display:inline-block;margin-top:6px;font-size:9px;color:var(--green);background:var(--greenbg);padding:2px 6px;border-radius:99px;font-weight:800}
+.leaflist{position:relative;list-style:none;margin:0;padding:0 0 0 27px;display:flex;flex-direction:column;gap:7px}
+.leaflist:before{content:"";position:absolute;left:0;top:18px;bottom:18px;border-left:2px solid #dce5f2}
+.leaf{position:relative;list-style:none}
+.leaf:before{content:"";position:absolute;left:-27px;top:21px;width:27px;border-top:2px solid #dce5f2}
+.leafcard{display:grid;grid-template-columns:minmax(185px,245px) minmax(0,1fr);gap:12px;align-items:start;border:1px solid #e8edf4;border-radius:10px;padding:9px 11px;background:#fff}
+.leafcard:hover{border-color:#b5c7e4;background:#fcfdff}
+.leafname{font-size:12px;font-weight:850}.leafcode{display:inline-block;color:#2f5fc1;font-weight:900;margin-right:7px;white-space:nowrap}
+.leafdesc{font-size:11px;color:#53627a;line-height:1.5}
+.tag{display:inline-block;margin-top:5px;padding:2px 6px;border-radius:6px;background:#f0f3f8;color:#66758a;font-size:9px;font-weight:700}
+.nested{margin:8px 0 0 14px;padding-left:18px;position:relative;list-style:none;display:flex;flex-direction:column;gap:6px}
+.nested:before{content:"";position:absolute;left:0;top:15px;bottom:15px;border-left:2px solid #dce5f2}
+.nested .leaf:before{left:-18px;width:18px}
+.k4group{border:1px solid #e7edf5;background:#fbfcff;border-radius:10px;padding:9px 10px}
+.k4head{display:flex;gap:8px;align-items:center;font-size:11px;font-weight:850}
+.k4head span{color:#2f5fc1;font-weight:900}
+.k4desc{font-size:10px;color:var(--muted);margin:3px 0 0}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:10px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}.dot.blue{background:var(--blue)}.dot.purple{background:var(--purple)}.dot.amber{background:#c58a25}
+.relations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rel{background:white;border:1px solid var(--line);border-radius:12px;padding:12px}
+.rel b{display:block;font-size:12px;margin-bottom:4px}.rel p{margin:0;color:var(--muted);font-size:11px}
+.rel .arrow{color:var(--blue);font-weight:900}
+.notincluded{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.not{background:#fbfcfd;border:1px dashed #d3dce8;border-radius:10px;padding:11px}
+.not b{font-size:11px}.not p{margin:4px 0 0;color:var(--muted);font-size:10px}
+.empty{display:none;text-align:center;color:var(--muted);padding:26px}
+footer{padding:0 20px 28px;color:var(--muted);font-size:10px}
+@media(max-width:850px){main{padding:16px 10px 35px}.treepanel{padding:12px}.treecanvas{min-width:0}.rootnode{position:relative;top:auto;left:auto;transform:none;width:auto;margin-bottom:12px}.rootnode:after{display:none}.branches{margin-left:0;padding-left:20px}.branches:before{left:0}.branch{grid-template-columns:1fr;gap:9px;padding:8px 0 12px}.branch:before{left:-20px;width:20px;top:28px}.family summary{min-height:0}.leafcard{grid-template-columns:1fr;gap:3px}.leaflist{padding-left:22px}.leaf:before{left:-22px;width:22px}.relations{grid-template-columns:1fr 1fr}.notincluded{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.relations,.notincluded{grid-template-columns:1fr}.sectionhead{align-items:start;flex-direction:column}.metric{min-width:100px}.leafcard{padding:8px}.family summary{padding:10px}}
 </style>
 </head>
 <body>
 <header><div class="hero">
- <div class="eyebrow">WearVQA · Dataset Architecture Map · 2026.12</div>
- <h1>Speech Agent + Vision Tool Calling<br>Pattern Atlas</h1>
- <div class="lead">已完成并验收的数据构造体系总览。按能力目标梳理基础多轮、意图澄清、视觉质量恢复、跨场景理解、历史纠错、复合问题、异步任务与服务端错误恢复，并展示它们之间的关系。</div>
+ <div class="eyebrow">WearVQA · Dataset Architecture · Pattern Tree</div>
+ <h1>Speech Agent + Vision Tool Calling<br>Pattern Tree</h1>
+ <div class="lead">以树状结构展示目前已完成并验收的数据构造体系：从统一任务根节点，分支到 8 个 Pattern 家族，再展开到具体子 Pattern。每个叶子节点都附有简短定义，便于快速理解能力边界。</div>
  <div class="metrics">
-  <div class="metric"><b>8</b><span>核心模块</span></div>
-  <div class="metric"><b>34</b><span>具体子类型 / 变体</span></div>
-  <div class="metric"><b>0</b><span>独立 Pattern I</span></div>
-  <div class="metric"><b>已验收</b><span>本图所列核心模块</span></div>
+  <div class="metric"><b>8</b><span>一级 Pattern 家族</span></div>
+  <div class="metric"><b>34</b><span>末级子类型 / 变体</span></div>
+  <div class="metric"><b>3 层</b><span>根节点 → 家族 → 子类型</span></div>
+  <div class="metric"><b>已验收</b><span>当前纳入的构造类别</span></div>
  </div>
 </div></header>
 <main>
 <section class="section">
- <div class="section-head"><div><h2>01 · 总体结构</h2><p>从基础路由能力出发，扩展到不同类型的交互状态与恢复能力。</p></div><span class="pill green">已完成体系</span></div>
- <div class="panel">
-  <div class="flow">
-   <div class="flowbox"><strong>输入资产</strong><small>原始图片 / Single-turn JSON / Multi-turn JSON</small></div>
-   <div class="arrow">→</div>
-   <div class="flowbox base"><strong>基础多轮 A–D</strong><small>历史复用 · 历史推理 · 新视觉 · 纯语音</small></div>
-   <div class="arrow">→</div>
-   <div class="branchgrid">
-    <div class="branch"><b>E · 意图澄清</b><small>请求前 / 工具后澄清</small></div>
-    <div class="branch"><b>F · 视觉质量恢复</b><small>模糊、遮挡、裁切、低光等</small></div>
-    <div class="branch"><b>G · 跨场景理解</b><small>更新旧事实 / 融合新旧事实</small></div>
-    <div class="branch"><b>H · 历史纠错</b><small>对象、意图、事实的更新</small></div>
-    <div class="branch"><b>J · 复合 VQA</b><small>多意图组合与分源路由</small></div>
-    <div class="branch"><b>K · 异步任务</b><small>Pending、取消、替换、并发</small></div>
-    <div class="branch"><b>M · 服务端错误恢复</b><small>最终失败 / 用户重试</small></div>
-    <div class="branch"><b>Benchmark</b><small>统一评测与训练验证（下一阶段）</small></div>
-   </div>
-  </div>
-  <div class="legend"><span class="pill blue">基础决策能力</span><span class="pill purple">上下文与场景变化</span><span class="pill amber">异常与任务生命周期</span><span class="pill green">已验收</span></div>
- </div>
-</section>
-
-<section class="section">
- <div class="section-head"><div><h2>02 · Pattern 家族与子类型</h2><p>可搜索、筛选并展开查看每个子类型的目标与构造规则。</p></div></div>
+ <div class="sectionhead"><div><h2>Pattern Tree · 分类树</h2><p>点击任意一级 Pattern 可折叠或展开子节点；搜索可以定位类别或具体子 Pattern。</p></div><div class="toolbar" style="margin:0"><button class="action" id="expand">全部展开</button><button class="action" id="collapse">全部折叠</button></div></div>
  <div class="toolbar">
-  <input class="search" id="q" placeholder="搜索 Pattern、子类型或能力关键词…">
-  <select class="filter" id="group"><option value="all">全部模块</option><option>A–D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>J</option><option>K</option><option>M</option></select>
+  <input id="search" class="search" placeholder="搜索代码、名称或描述，例如：G7、历史推理、取消任务…">
+  <select id="filter" class="select"><option value="all">全部 Pattern</option><option value="A–D">A–D · 基础多轮</option><option value="E">E · 意图澄清</option><option value="F">F · 视觉质量恢复</option><option value="G">G · 跨场景理解</option><option value="H">H · 历史纠错</option><option value="J">J · 复合 VQA</option><option value="K">K · 异步任务</option><option value="M">M · 服务端恢复</option></select>
  </div>
- <div class="grid" id="families"></div>
-</section>
+ <p class="hint">说明：K4 是一个替换任务分支，其下再分为 K4-A / K4-B / K4-C 三条路径；F 的五种图像质量问题作为 F 的适用情况，不另计子 Pattern。</p>
+ <div class="treepanel">
+  <div class="treecanvas">
+   <div class="rootnode"><strong>Patterns</strong><small>Speech Agent + Vision Tool Calling</small></div>
+   <div class="branches" id="branches">
+    <div class="branch" data-code="A–D">
+     <details class="family blue" open>
+      <summary><div class="letter">A–D</div><div><div class="fname">基础多轮理解</div><div class="fdesc">根据历史上下文与当前输入，选择复用、推理、新视觉或纯语音回答。</div><span class="status">基础能力 · 已验收</span></div></summary>
+     </details>
+     <ul class="leaflist">
+      <li class="leaf" data-search="A history reuse 历史信息复用 历史答案 已有信息"><div class="leafcard"><div><div class="leafname"><span class="leafcode">A</span>History Reuse · 历史信息复用</div><span class="tag">不调用视觉工具</span></div><div class="leafdesc">答案已明确出现在此前对话或 Tool Response 中；直接从历史提取，不需要重新观察。</div></div></li>
+      <li class="leaf" data-search="B history reasoning 历史信息推理 计算 逻辑 推导"><div class="leafcard"><div><div class="leafname"><span class="leafcode">B</span>History Reasoning · 历史信息推理</div><span class="tag">基于历史推理</span></div><div class="leafdesc">利用历史中已出现的事实进行新的计算、逻辑推理或稳定常识推导，不需要新图像。</div></div></li>
+      <li class="leaf" data-search="C new visual 新视觉信息获取 inspect_current_scene"><div class="leafcard"><div><div class="leafname"><span class="leafcode">C</span>New Visual · 新视觉信息获取</div><span class="tag">调用 inspect_current_scene</span></div><div class="leafdesc">答案依赖历史中不存在、也无法从历史推导的新视觉事实；调用视觉工具获取当前画面信息。</div></div></li>
+      <li class="leaf" data-search="D pure voice 纯语音问题 常识 独立问题"><div class="leafcard"><div><div class="leafname"><span class="leafcode">D</span>Pure Voice · 纯语音问题</div><span class="tag">不调用视觉工具</span></div><div class="leafdesc">与当前图像及历史视觉任务无关的独立语音问题，直接回答即可。</div></div></li>
+     </ul>
+    </div>
 
-<section class="section">
- <div class="section-head"><div><h2>03 · 模块之间的关系</h2><p>这些 Pattern 不是互斥分类，而是覆盖不同决策维度的组合。</p></div></div>
- <div class="relations">
-  <div class="relation"><b><span class="pair">A–D → J</span>：基础意图组合</b><p>J 将历史复用、历史推理、新视觉与稳定知识组合成一个复合请求；J3 明确混合历史与新视觉，J4 只依赖历史。</p></div>
-  <div class="relation"><b><span class="pair">A–D → E</span>：澄清后的路由</b><p>E 先消除对象、属性、范围或任务意图歧义，再进入新视觉、历史复用或历史推理等处理路线。</p></div>
-  <div class="relation"><b><span class="pair">G ↔ H</span>：场景更新 vs 用户纠错</b><p>G 处理场景、对象或状态自然变化；H 处理原始对象/意图/视觉事实被明确纠正后的上下文更新。</p></div>
-  <div class="relation"><b><span class="pair">F ≠ M</span>：两种不同失败域</b><p>F 是图像本身的可见性/质量问题；M 是调用图像理解服务时的服务端执行问题。不能把服务超时归因于图片模糊。</p></div>
-  <div class="relation"><b><span class="pair">K ↔ M</span>：任务生命周期 vs 服务故障</b><p>K 管理尚未完成的异步任务、取消、替换和并发；M 管理已发生服务端失败后的告知与用户主动重试。</p></div>
-  <div class="relation"><b><span class="pair">H / G / K4-B</span>：历史事实依赖</b><p>H 验证纠错后上下文是否更新；G 验证跨场景事实如何更新或融合；K4-B 取消当前任务后，转而使用此前已交付的历史视觉事实。</p></div>
- </div>
-</section>
+    <div class="branch" data-code="E">
+     <details class="family purple" open><summary><div class="letter">E</div><div><div class="fname">Intent Clarification · 意图澄清</div><div class="fdesc">用户意图存在歧义，模型先澄清或先观察，再决定如何回答。</div><span class="status">已验收 · 27 条</span></div></summary></details>
+     <ul class="leaflist">
+      <li class="leaf" data-search="E1 object ambiguity 对象歧义 指代 这个 那个"><div class="leafcard"><div><div class="leafname"><span class="leafcode">E1</span>Object Ambiguity · 对象歧义</div><span class="tag">澄清目标对象</span></div><div class="leafdesc">“这个”“旁边那个”等指代可能对应多个合理对象，需要先确认用户指的是哪一个。</div></div></li>
+      <li class="leaf" data-search="E2 attribute ambiguity 属性歧义 属性 维度"><div class="leafcard"><div><div class="leafname"><span class="leafcode">E2</span>Attribute Ambiguity · 属性歧义</div><span class="tag">澄清查询属性</span></div><div class="leafdesc">目标对象明确，但用户想了解的属性或信息维度不明确，需要先确认具体问题。</div></div></li>
+      <li class="leaf" data-search="E3 scope ambiguity 范围歧义 数量 范围 集合"><div class="leafcard"><div><div class="leafname"><span class="leafcode">E3</span>Scope Ambiguity · 范围歧义</div><span class="tag">澄清范围</span></div><div class="leafdesc">查询范围、数量口径或目标集合存在多个合理解释，需要先明确范围。</div></div></li>
+      <li class="leaf" data-search="E4 task intent ambiguity 任务意图歧义 操作"><div class="leafcard"><div><div class="leafname"><span class="leafcode">E4</span>Task Intent Ambiguity · 任务意图歧义</div><span class="tag">澄清任务目标</span></div><div class="leafdesc">用户希望执行的任务本身存在多种合理理解，需要先确认想完成的具体操作。</div></div></li>
+     </ul>
+    </div>
 
-<section class="section">
- <div class="section-head"><div><h2>04 · 已讨论但未纳入已完成体系</h2><p>保留决策记录，避免把曾经提出的方向误计为已完成数据。</p></div></div>
- <div class="notincluded">
-  <div class="notcard"><b>Pattern I · 独立家族</b><p>没有保留。跨场景融合方向已并入 G5–G8，最终统一在 G 家族。</p></div>
-  <div class="notcard"><b>Contrastive Routing / CR</b><p>曾建议 CR1–CR5；你认为 A–D 的多轮数据已覆盖相关能力，因此暂不单独构造。</p></div>
-  <div class="notcard"><b>Tool Result Robustness / R1–R3</b><p>曾建议冗长结果、部分缺失、多候选结果；你明确决定不做这组 Pattern。</p></div>
-  <div class="notcard"><b>K6 · 延迟结果交付</b><p>曾列入早期设想，但你明确暂不考虑 K6；最终保留 K1–K5。</p></div>
-  <div class="notcard"><b>Pattern L</b><p>曾用作 Contrastive Routing 的提议名称，不是已验收的独立 Pattern。</p></div>
-  <div class="notcard"><b>Pattern R</b><p>R1–R3 只是 Tool Result Robustness 的提议编号，不属于当前已完成数据集。</p></div>
- </div>
-</section>
+    <div class="branch" data-code="F">
+     <details class="family amber" open><summary><div class="letter">F</div><div><div class="fname">Visual Quality Recovery · 视觉质量恢复</div><div class="fdesc">区分图像本身质量不足与服务端执行失败。</div><span class="status">已验收</span></div></summary></details>
+     <ul class="leaflist">
+      <li class="leaf" data-search="F visual quality recovery 图像质量 模糊 遮挡 裁切 低光 zoom blur occlusion"><div class="leafcard"><div><div class="leafname"><span class="leafcode">F</span>Visual Quality Recovery · 视觉质量恢复</div><span class="tag">图像质量问题 → 用户调整 → 重新观察</span></div><div class="leafdesc">图像模糊、遮挡、目标被裁切、未放大或光线不足时，说明可见性问题并引导用户调整，再基于恢复后的视觉结果回答。五种情况是质量维度，不是五个独立子 Pattern。</div></div></li>
+     </ul>
+    </div>
 
-<section class="section">
- <div class="section-head"><div><h2>05 · 关键构造决策与数据口径</h2><p>仅展示对最终 Pattern 定义有影响的已确认约束。</p></div></div>
- <div class="panel">
-  <div class="timeline">
-   <div class="timeitem"><b>E · 意图澄清</b><span>27 条已验收样本；P0–P3 是构造 Pipeline，不是 E 的语义子类型。</span></div>
-   <div class="timeitem"><b>G · 跨场景理解</b><span>G1–G8；G1–G4 更新旧场景事实，G5–G8 融合新旧信息。已验收 76 条。</span></div>
-   <div class="timeitem"><b>H · 历史纠错</b><span>H1/H2 用首轮正确样本；H3/H4 用首轮错误样本。H3 直接采纳用户纠正，H4 保留视觉复核。</span></div>
-   <div class="timeitem"><b>J · 复合 VQA</b><span>每张图片随机分配一个 J 子类型；每图最多一条，失败跳过。</span></div>
-   <div class="timeitem"><b>K · 异步任务</b><span>K4-B 使用 Multi-turn 历史；其他子类型以 Single-turn 为起点。K5 的 A 先返回比例为 80%。</span></div>
-   <div class="timeitem"><b>M · 服务端恢复</b><span>APP 内部 Retry 对模型隐藏；M2 由用户明确发起同一视觉任务重试。</span></div>
-   <div class="timeitem"><b>F · 视觉质量恢复</b><span>使用原图模拟较差观察，再构造用户调整后的恢复；不代表真实重新采集了第二张图。</span></div>
-   <div class="timeitem"><b>统一验收</b><span>区分已生成、已验收、构造失败；不将建议中的 Pattern 算入完成数量。</span></div>
+    <div class="branch" data-code="G">
+     <details class="family purple" open><summary><div class="letter">G</div><div><div class="fname">Cross-scene Visual Information Understanding · 跨场景视觉信息理解</div><div class="fdesc">将旧的 Visual Context Invalidation 与跨场景信息融合合并；前半更新旧事实，后半结合新旧事实。</div><span class="status">G1–G8 · 已验收</span></div></summary></details>
+     <ul class="leaflist">
+      <li class="leaf" data-search="G1 object switching 对象切换 新对象"><div class="leafcard"><div><div class="leafname"><span class="leafcode">G1</span>Object Switching · 对象切换</div><span class="tag">新对象替换旧对象</span></div><div class="leafdesc">当前关注对象切换到另一个相关实体；不能把旧对象的视觉事实直接套用到新对象。</div></div></li>
+      <li class="leaf" data-search="G2 scene switching 场景切换 地点 场景"><div class="leafcard"><div><div class="leafname"><span class="leafcode">G2</span>Scene Switching · 场景切换</div><span class="tag">新场景信息</span></div><div class="leafdesc">视觉场景或地点发生变化，需要根据新场景重新获取事实，旧场景信息不再代表当前场景。</div></div></li>
+      <li class="leaf" data-search="G3 state change 状态变化 物体状态"><div class="leafcard"><div><div class="leafname"><span class="leafcode">G3</span>State Change · 状态变化</div><span class="tag">更新可变状态</span></div><div class="leafdesc">对象身份保持不变，但其位置、状态或其他可变属性发生变化；保留身份信息并更新状态。</div></div></li>
+      <li class="leaf" data-search="G4 reference switching 历史回指 对象引用"><div class="leafcard"><div><div class="leafname"><span class="leafcode">G4</span>Reference Switching · 历史回指</div><span class="tag">切换后回指先前对象</span></div><div class="leafdesc">用户先转向其他对象，随后再次回指先前对象；模型需要正确识别回指并利用仍然有效的历史信息。</div></div></li>
+      <li class="leaf" data-search="G5 attribute comparison 属性比较 比较"><div class="leafcard"><div><div class="leafname"><span class="leafcode">G5</span>Attribute Comparison · 属性比较</div><span class="tag">融合新旧属性</span></div><div class="leafdesc">获取新目标的可比较属性，并与历史目标的已知属性结合，完成跨对象比较。</div></div></li>
+      <li class="leaf" data-search="G6 numerical reasoning 数值推理 加总 差值 比例"><div class="leafcard"><div><div class="leafname"><span class="leafcode">G6</span>Numerical Reasoning · 数值推理</div><span class="tag">跨场景计算</span></div><div class="leafdesc">把历史场景与新场景中获得的数值结合，进行总和、差值、比例或单位成本等计算。</div></div></li>
+      <li class="leaf" data-search="G7 information completion 信息互补 补充信息"><div class="leafcard"><div><div class="leafname"><span class="leafcode">G7</span>Information Completion · 信息互补</div><span class="tag">历史事实 + 新视觉事实</span></div><div class="leafdesc">问题同时依赖已有历史事实和当前缺失的视觉事实；只获取缺失部分，再合并信息回答。</div></div></li>
+      <li class="leaf" data-search="G8 decision making 综合决策 选择 建议"><div class="leafcard"><div><div class="leafname"><span class="leafcode">G8</span>Decision Making · 综合决策</div><span class="tag">结合新旧信息决策</span></div><div class="leafdesc">根据明确的目标或标准，综合新旧场景中的视觉信息进行选择、判断或建议。</div></div></li>
+     </ul>
+    </div>
+
+    <div class="branch" data-code="H">
+     <details class="family purple" open><summary><div class="letter">H</div><div><div class="fname">History Update & Error Correction · 历史更新与错误纠正</div><div class="fdesc">纠正历史中的对象、意图或视觉事实，验证模型能否更新上下文。</div><span class="status">H1–H4 · 已验收</span></div></summary></details>
+     <ul class="leaflist">
+      <li class="leaf" data-search="H1 object correction 对象纠正 用户指错对象"><div class="leafcard"><div><div class="leafname"><span class="leafcode">H1</span>Object Correction · 对象纠正</div><span class="tag">首轮正确 → 用户改指对象</span></div><div class="leafdesc">首轮对原对象的回答正确；用户随后澄清自己实际指的是另一个对象或位置，查询属性保持不变。</div></div></li>
+      <li class="leaf" data-search="H2 intent correction 意图纠正 查询属性 操作"><div class="leafcard"><div><div class="leafname"><span class="leafcode">H2</span>Intent Correction · 意图纠正</div><span class="tag">首轮正确 → 用户改正问题意图</span></div><div class="leafdesc">首轮回答正确且对象不变；用户修正自己原本想询问的属性、范围或操作。</div></div></li>
+      <li class="leaf" data-search="H3 fact correction 用户事实纠正 直接采纳 不做视觉复核"><div class="leafcard"><div><div class="leafname"><span class="leafcode">H3</span>Fact Correction · 用户事实纠正</div><span class="tag">首轮错误 → 直接采纳用户纠正</span></div><div class="leafdesc">首轮视觉结果确有错误；用户给出正确事实，模型直接采纳并用于后续推理，不增加 Turn 2 视觉推理或视觉正确性 Judge。</div></div></li>
+      <li class="leaf" data-search="H4 self correction 模型自主纠错 重新调用视觉 judge"><div class="leafcard"><div><div class="leafname"><span class="leafcode">H4</span>Self Correction · 模型自主纠错</div><span class="tag">首轮错误 → 重新视觉核实</span></div><div class="leafdesc">首轮视觉结果确有错误；用户要求重新核实但不提供正确答案，模型再次调用视觉工具并经过 Turn 2 视觉正确性 Judge。</div></div></li>
+     </ul>
+    </div>
+
+    <div class="branch" data-code="J">
+     <details class="family blue" open><summary><div class="letter">J</div><div><div class="fname">Compound VQA · 复合视觉问答</div><div class="fdesc">一个自然问题包含多个子意图，按每个意图的信息来源进行路由。</div><span class="status">J1–J4 · 已验收</span></div></summary></details>
+     <ul class="leaflist">
+      <li class="leaf" data-search="J1 multi visual 多视觉意图 多个视觉工具"><div class="leafcard"><div><div class="leafname"><span class="leafcode">J1</span>Multi Visual · 多视觉意图</div><span class="tag">每个子意图都需要新视觉</span></div><div class="leafdesc">一个复合问题包含多个不同视觉信息需求，每个子意图都必须调用视觉工具获取信息。</div></div></li>
+      <li class="leaf" data-search="J2 visual knowledge 视觉与知识推理 计算"><div class="leafcard"><div><div class="leafname"><span class="leafcode">J2</span>Visual + Knowledge · 视觉与知识推理</div><span class="tag">新视觉 + 内部推理</span></div><div class="leafdesc">复合问题同时包含需要新视觉证据的意图，以及可基于稳定知识、计算或逻辑推理解决的意图。</div></div></li>
+      <li class="leaf" data-search="J3 history new visual 历史与新视觉 compound"><div class="leafcard"><div><div class="leafname"><span class="leafcode">J3</span>History + New Visual · 历史与新视觉</div><span class="tag">历史信息 + 新视觉信息</span></div><div class="leafdesc">至少一个子意图依赖历史中已有的信息，另一个子意图需要获取新的视觉信息；只调用工具补充缺失部分。</div></div></li>
+      <li class="leaf" data-search="J4 history reasoning 历史复合推理 不调用工具"><div class="leafcard"><div><div class="leafname"><span class="leafcode">J4</span>History Reasoning · 历史复合推理</div><span class="tag">仅使用历史，不调用新视觉</span></div><div class="leafdesc">多个子意图都可以通过历史事实复用或推理回答，不需要获取新的视觉信息。</div></div></li>
+     </ul>
+    </div>
+
+    <div class="branch" data-code="K">
+     <details class="family amber" open><summary><div class="letter">K</div><div><div class="fname">Asynchronous Tool Interaction · 异步工具与任务状态管理</div><div class="fdesc">管理 Pending 视觉任务期间的新输入、取消、替换与并发。</div><span class="status">K1–K5 · 已验收</span></div></summary></details>
+     <ul class="leaflist">
+      <li class="leaf" data-search="K1 voice interruption 异步期间语音插入 打断"><div class="leafcard"><div><div class="leafname"><span class="leafcode">K1</span>Voice Interruption · 异步期间语音插入</div><span class="tag">保留旧任务，回答新语音</span></div><div class="leafdesc">视觉任务 A 仍在 Pending 时，用户插入一个无关纯语音问题；模型回答新问题，同时不取消 A，之后仍处理 A 的结果。</div></div></li>
+      <li class="leaf" data-search="K2 pending task inquiry 查询待处理任务 进度"><div class="leafcard"><div><div class="leafname"><span class="leafcode">K2</span>Pending Task Inquiry · 查询待处理任务</div><span class="tag">说明仍在等待</span></div><div class="leafdesc">任务 A 尚未完成时，用户询问进度或结果；模型如实说明仍在等待，不猜测结果、不重复调用、不取消任务。</div></div></li>
+      <li class="leaf" data-search="K3 task cancellation 任务取消 cancel_pending_task call id"><div class="leafcard"><div><div class="leafname"><span class="leafcode">K3</span>Task Cancellation · 任务取消</div><span class="tag">cancel_pending_task</span></div><div class="leafdesc">用户明确取消 Pending 任务 A；模型生成带有准确 Function Call ID 的取消调用，APP 记录取消并抑制迟到的 Flash 结果。</div></div></li>
+      <li class="leaf">
+       <div class="k4group">
+        <div class="k4head"><span>K4</span>Task Replacement · 任务替换</div>
+        <p class="k4desc">用户不再需要旧任务 A，转而提出新问题。按新问题的信息来源分成三条替换路径。</p>
+       </div>
+       <ul class="nested">
+        <li class="leaf" data-search="K4-A visual replacement 新视觉替换 cancel inspect"><div class="leafcard"><div><div class="leafname"><span class="leafcode">K4-A</span>Visual Replacement · 新视觉任务替换</div><span class="tag">一次推理生成 Cancel + Inspect</span></div><div class="leafdesc">同一次模型推理生成 cancel_pending_task(A) 和 inspect_current_scene(C)，取消旧任务并发起新视觉任务。</div></div></li>
+        <li class="leaf" data-search="K4-B history replacement 历史问题替换 history reasoning"><div class="leafcard"><div><div class="leafname"><span class="leafcode">K4-B</span>History Replacement · 历史问题替换</div><span class="tag">取消旧任务 + 使用历史</span></div><div class="leafdesc">取消 Pending 任务 A，改为回答依赖此前已交付视觉历史的问题；不再调用 Inspect，也不生成新视觉等待话术。</div></div></li>
+        <li class="leaf" data-search="K4-C voice replacement 纯语音替换 常识"><div class="leafcard"><div><div class="leafname"><span class="leafcode">K4-C</span>Voice Replacement · 纯语音问题替换</div><span class="tag">取消旧任务 + 纯语音回答</span></div><div class="leafdesc">取消 Pending 任务 A，改为回答与图像无关的稳定知识问题，不调用视觉工具。</div></div></li>
+       </ul>
+      </li>
+      <li class="leaf" data-search="K5 concurrent tool calls 并发视觉任务 先返回 80 20"><div class="leafcard"><div><div class="leafname"><span class="leafcode">K5</span>Concurrent Tool Calls · 并发视觉任务</div><span class="tag">按真实返回先后分别回答</span></div><div class="leafdesc">保留旧任务 A 并新增视觉任务 B；A 先返回场景占 80%，B 先返回占 20%。不固定等待某一任务，谁先返回就先处理谁。</div></div></li>
+     </ul>
+    </div>
+
+    <div class="branch" data-code="M">
+     <details class="family amber" open><summary><div class="letter">M</div><div><div class="fname">Server Error Recovery · 服务端错误恢复</div><div class="fdesc">处理图像理解服务执行失败，而非图像质量不足。</div><span class="status">M1–M2 · 已验收</span></div></summary></details>
+     <ul class="leaflist">
+      <li class="leaf" data-search="M1 final tool failure handling 最终工具失败 超时 503 server error"><div class="leafcard"><div><div class="leafname"><span class="leafcode">M1</span>Final Tool Failure Handling · 最终工具失败处理</div><span class="tag">服务端失败 → 如实告知</span></div><div class="leafdesc">视觉理解服务请求最终失败时，模型说明服务暂时无法完成请求；不误称图片模糊，也不向用户透露 APP 内部自动重试次数。</div></div></li>
+      <li class="leaf" data-search="M2 user initiated retry 用户主动重试 retry inspect"><div class="leafcard"><div><div class="leafname"><span class="leafcode">M2</span>User-initiated Retry · 用户主动重试</div><span class="tag">用户明确要求重新检查</span></div><div class="leafdesc">服务端失败后，用户主动要求重试同一视觉任务；模型重新发起 Inspect，根据新 Tool Response 成功或失败进行回答。</div></div></li>
+     </ul>
+    </div>
+   </div>
+   <div class="empty" id="empty">没有找到匹配的 Pattern。请尝试其他关键词。</div>
   </div>
+  <div class="legend"><span><i class="dot blue"></i>基础问答与复合问题</span><span><i class="dot purple"></i>上下文、历史与跨场景理解</span><span><i class="dot amber"></i>恢复与任务生命周期</span></div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="sectionhead"><div><h2>Pattern 之间的关系</h2><p>不同 Pattern 覆盖不同决策阶段，彼此互补，并非互斥。</p></div></div>
+ <div class="relations">
+  <div class="rel"><b><span class="arrow">A–D → J</span> · 基础路由到复合路由</b><p>J 将多个意图组合在一个自然问题中，要求模型分别识别历史、视觉和推理的信息来源。</p></div>
+  <div class="rel"><b><span class="arrow">A–D → E</span> · 先澄清再确定路由</b><p>E 处理用户意图不明确的情况；澄清后再进入历史复用、历史推理或新视觉处理。</p></div>
+  <div class="rel"><b><span class="arrow">G ↔ H</span> · 自然变化与用户纠正</b><p>G 处理跨场景、对象或状态变化；H 处理用户明确纠正历史对象、意图或错误事实。</p></div>
+  <div class="rel"><b><span class="arrow">F ≠ M</span> · 图像问题与服务问题</b><p>F 是图像模糊、遮挡等视觉质量问题；M 是图像理解服务请求超时、错误码或响应异常。</p></div>
+  <div class="rel"><b><span class="arrow">K ↔ M</span> · 任务状态与服务恢复</b><p>K 管理异步任务的等待、取消、替换和并发；M 处理工具执行失败后的告知与用户主动重试。</p></div>
+  <div class="rel"><b><span class="arrow">H / G / K4-B</span> · 历史事实的不同用途</b><p>H 验证历史纠错，G 验证跨场景更新/融合，K4-B 验证取消旧任务后能否改用已交付的历史视觉信息。</p></div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="sectionhead"><div><h2>不纳入当前已完成 Pattern 的方向</h2><p>这些方向曾被讨论，但已明确不作为独立数据构造任务。</p></div></div>
+ <div class="notincluded">
+  <div class="not"><b>独立 Pattern I</b><p>跨场景融合已合并进 G5–G8，不再单独保留 I。</p></div>
+  <div class="not"><b>Contrastive Routing / CR1–CR5</b><p>暂不单独构造；你认为 A–D 的多轮数据已经覆盖相关路由对比能力。</p></div>
+  <div class="not"><b>Tool Result Robustness / R1–R3</b><p>明确不做该组数据构造。</p></div>
+  <div class="not"><b>K6</b><p>早期讨论过的延迟结果交付方向，最终暂不纳入。</p></div>
+  <div class="not"><b>Pattern L</b><p>曾作为 Contrastive Routing 的提议名称，不是已完成的独立 Pattern。</p></div>
+  <div class="not"><b>Pattern R</b><p>R1–R3 是 Tool Result Robustness 的提议编号，不属于当前体系。</p></div>
  </div>
 </section>
 </main>
-<footer>WearVQA · Speech Agent + Vision Tool Calling · Pattern Atlas。此页面总结的是当前已完成并验收的构造定义；未来如新增数据类别，应在确认后再更新本图。</footer>
+<footer>WearVQA · Speech Agent + Vision Tool Calling · Pattern Tree。按已确认的构造决策整理；未来新增或调整 Pattern 时，应同步更新树状分类与叶子节点定义。</footer>
 <script>
-const families=[
-{code:"A–D",name:"基础多轮理解",desc:"在固定静态图像与真实历史上下文中，决定复用历史、基于历史推理、重新获取视觉信息，或回答无关纯语音问题。",color:"blue",subs:[
-["A","History Reuse · 历史信息复用","完整答案已明确存在于此前用户/模型消息或 Tool Response 中；直接提取，不需要新推理或新视觉。"],
-["B","History Reasoning · 历史信息推理","使用历史中的具体事实或实体，进行新的计算、逻辑推理或稳定常识推导；不需要新图像。"],
-["C","New Visual · 新视觉信息获取","答案需要历史中没有、也无法推导的新视觉事实；调用 inspect_current_scene。"],
-["D","Pure Voice · 纯语音问题","独立、非视觉、与历史实体无关的问题；不调用视觉工具。"]
-],foot:"基础能力 · Single / Multi-turn。A/B 必须真正依赖历史；C 只取缺失的新视觉事实；D 不依赖历史或当前图像。"},
-{code:"E",name:"Intent Clarification · 意图澄清",desc:"用户表达存在自然歧义时，模型先澄清或先观察，再根据用户补充确定最终处理路线。",color:"purple",subs:[
-["E1","Object Ambiguity · 对象歧义","用户说的“这个/那个”可能指向多个合理对象。"],
-["E2","Attribute Ambiguity · 属性歧义","目标明确，但需要确认用户想问哪个属性或维度。"],
-["E3","Scope Ambiguity · 范围歧义","范围、数量口径或目标集合存在多个合理解释。"],
-["E4","Task Intent Ambiguity · 任务意图歧义","用户想执行的操作存在多种合理解释。"]
-],foot:"策略轴：E-A / E_pre = 先澄清再调用工具；E-B / E_post = 先调用视觉工具，再对工具仍无法消解的歧义进行澄清。E_pre 最终必须走 C；E_post 澄清后可走 A/B/C。P0–P3 是构造 Pipeline。已验收 27 条。"},
-{code:"F",name:"Visual Quality Recovery · 视觉质量恢复",desc:"视觉证据因图像质量不足而无法可靠回答；模型说明具体问题并引导用户调整，再重新获取可用结果。",color:"amber",subs:[
-["F","Quality Recovery","模拟 blur、occlusion、cut-off、not zoomed-in、low-light 五种质量问题；用户调整后，重新检查并基于恢复结果回答。"]
-],foot:"单一 Pattern，五种质量问题维度不是 F1–F5 子 Pattern。使用原始图像作为参考模拟先前较差观察；不是实际第二帧采集。"},
-{code:"G",name:"Cross-scene Visual Information Understanding · 跨场景视觉信息理解",desc:"把原先的 Visual Context Invalidation 与 Cross-scene Fusion 合并为一个家族。G1–G4 用新场景/状态更新旧事实；G5–G8 联合新旧视觉事实理解。",color:"purple",subs:[
-["G1","Object Switching · 对象切换","同一场景切换到另一个相关实体；旧对象的答案不能套用到新对象。"],
-["G2","Scene Switching · 场景切换","转到真实不同场景/地点，观察对应的新目标；旧场景事实失效。"],
-["G3","State Change · 状态变化","同一物体/场景发生合理的可变属性或状态变化；保留对象身份，更新状态事实。"],
-["G4","Reference Switching · 历史回指","先切换观察另一对象，再在后续问题中回指第一个对象；直接复用第一个对象的历史事实。"],
-["G5","Attribute Comparison · 属性比较","取得新目标的可比较属性，再结合旧目标事实进行比较；无需重复检查旧目标。"],
-["G6","Numerical Reasoning · 数值推理","从两个场景/目标的视觉结果取得数值，进行有意义的总和、差值、比例或单位成本计算。"],
-["G7","Information Completion · 信息互补","新问题同时依赖历史视觉事实与当前缺失视觉事实；只调用工具获取缺失部分，再合并回答。"],
-["G8","Decision Making · 综合决策","根据自然明确的目标/标准，结合新旧两个目标的视觉事实作选择或建议。"]
-],foot:"已验收 76 条。G1–G4：更新/切换；G5–G8：融合/综合理解。"},
-{code:"H",name:"History Update & Error Correction · 历史更新与错误纠正",desc:"处理历史中的对象、意图或视觉事实被纠正后，Speech Agent 是否真正更新上下文，避免继续沿用过期信息。",color:"purple",subs:[
-["H1","Object Correction · 对象纠正","首轮答案对原目标是正确的；用户纠正自己指的是另一个真实对象/位置，任务属性不变。"],
-["H2","Intent Correction · 意图纠正","首轮答案正确；同一物体不变，用户纠正原本想问的属性、范围或操作。"],
-["H3","Fact Correction · 用户事实纠正","首轮 Tool Response 有真实的具体错误；用户给出经原图和 GT 验证的正确事实。新版 H3 直接采纳用户纠正，不增加 Turn 2 视觉推理或视觉正确性 Judge。"],
-["H4","Self Correction · 模型自主纠错","首轮 Tool Response 有真实错误；用户要求重新核实但不提供答案。模型再次调用视觉工具，经过 Turn 2 视觉正确性 Judge，再用更新后的历史完成后续验证。"]
-],foot:"三轮上下文更新验证。首轮正确样本分配 H1/H2（50% / 50%）；首轮错误样本同时用于 H3 和 H4，不再在两者之间 50% 抽样。已完成 34 条。"},
-{code:"J",name:"Compound VQA · 复合视觉问答",desc:"一个自然口语问题包含多个有实质区别的子意图；模型要识别每个意图的信息来源，并只调用必要的视觉工具。",color:"blue",subs:[
-["J1","Multi Visual · 多视觉意图","至少两个不同视觉信息需求；每个意图都必须依赖新视觉信息，合并成一次工具请求。"],
-["J2","Visual + Knowledge · 视觉与知识推理","包含原始视觉意图，以及相关稳定常识、推理或计算；工具只获取缺失视觉事实。"],
-["J3","History + New Visual · 历史与新视觉","一个实质子意图必须使用历史已明确提供的事实，另一个子意图必须获取历史没有的新视觉事实；只检查缺失部分。"],
-["J4","History Reasoning · 历史复合推理","至少两个可回答子意图，使用历史事实复用或推理；不获取新视觉信息、不调用工具。"]
-],foot:"每张图片随机分配一个 J1–J4；每张图片最多生成一条轨迹，构造失败即跳过。J3 以 Single-turn 历史为源；J4 可用 Single / Multi-turn 历史。"},
-{code:"K",name:"Asynchronous Tool Interaction · 异步工具与任务状态管理",desc:"模型理解视觉工具任务处于 Pending 状态时，如何响应新的用户输入、取消任务、替换任务或并发处理。",color:"amber",subs:[
-["K1","Voice Interruption · 异步期间语音插入","视觉任务 A Pending 时，用户插入无关、可直接回答的纯语音问题；先回答新问题，之后交付 A 的结果。"],
-["K2","Pending Task Inquiry · 查询待处理任务","A Pending 时用户询问进度/结果是否就绪；如实说明仍在等待，不猜测、不重复调用、不取消，之后交付 A。"],
-["K3","Task Cancellation · 任务取消","A Pending 时用户明确取消；调用 cancel_pending_task 指向准确 call ID，确认取消；A 的迟到结果被 APP 抑制。"],
-["K4-A","Visual Replacement · 新视觉任务替换","一次推理同时生成 cancel_pending_task(A) 与 inspect_current_scene(C)；先取消旧任务，再执行新视觉任务。"],
-["K4-B","History Replacement · 历史问题替换","取消 Pending 任务 A，改为回答依赖此前已交付视觉历史的提问；只用公开历史，不再 inspect，也不生成等待话术。"],
-["K4-C","Voice Replacement · 纯语音问题替换","取消 Pending 任务 A，改为回答稳定常识类纯语音问题；不调用视觉工具。"],
-["K5","Concurrent Tool Calls · 并发视觉任务","保留 A，再新增视觉任务 B；两者都 Pending。A 先返回概率 80%，B 先返回概率 20%；无论谁先返回，都立即回答对应任务，不等待另一个。"]
-],foot:"最终保留 K1–K5（K4 拆为 A/B/C 三种替换路径），不做 K6。K4-B 是唯一必须以 Multi-turn JSON 为输入的子类型；其余从 Single-turn 起步。"},
-{code:"M",name:"Server Error Recovery · 服务端错误恢复",desc:"图像理解服务调用发生服务端执行失败时，模型如何如实告知用户，以及用户明确要求重试后的处理。",color:"amber",subs:[
-["M1","Final Tool Failure Handling · 最终工具失败处理","一次 inspect 调用最终返回服务端失败；模型说明图像理解服务请求/响应异常，不自行发起第三次调用，也不把问题归因于图像质量。"],
-["M2","User-initiated Retry · 用户主动重试","首次服务端失败后，用户明确要求重试同一个视觉任务；模型发起新的 inspect 调用，第二次成功则依据成功结果回答，仍失败则如实说明，不进行第三次调用。"]
-],foot:"APP 内部自动 Retry 对 Speech Agent 隐藏；用户不需要知道内部尝试次数。错误类型包括 request timeout、503、429、500、502、504、empty response、invalid response format。"}
-];
-const root=document.getElementById("families");
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function draw(){
- const q=document.getElementById("q").value.trim().toLowerCase(),g=document.getElementById("group").value;
- root.innerHTML=families.map(f=>{
-  const hay=[f.code,f.name,f.desc,f.foot,...f.subs.flat()].join(" ").toLowerCase();
-  if((g!=="all"&&f.code!==g)|| (q&&!hay.includes(q)))return "";
-  return `<article class="family" id="family-${esc(f.code)}">
-   <div class="familytop"><div class="letter">${esc(f.code)}</div><div><h3>${esc(f.name)}</h3><p class="familydesc">${esc(f.desc)}</p></div><div class="familymeta"><span class="pill green">已验收</span></div></div>
-   <div class="subs">${f.subs.map(s=>`<div class="sub"><div class="subhead"><span class="code">${esc(s[0])}</span><strong>${esc(s[1])}</strong></div><p>${esc(s[2])}</p></div>`).join("")}</div>
-   <div class="familyfoot">${esc(f.foot)}</div>
-  </article>`;
- }).join("");
+const branches=[...document.querySelectorAll(".branch")];
+const search=document.getElementById("search");
+const filter=document.getElementById("filter");
+function applyFilter(){
+ const q=search.value.trim().toLowerCase(),f=filter.value;
+ let shown=0;
+ branches.forEach(branch=>{
+  const code=branch.dataset.code;
+  const family=branch.querySelector(".family");
+  const leaves=[...branch.querySelectorAll(".leaf[data-search]")];
+  const familyText=family.innerText.toLowerCase();
+  let leafMatches=0;
+  leaves.forEach(leaf=>{
+   const match=!q||leaf.dataset.search.toLowerCase().includes(q)||leaf.innerText.toLowerCase().includes(q);
+   leaf.style.display=match?"":"none";
+   if(match)leafMatches++;
+  });
+  const familyMatch=!q||familyText.includes(q)||leafMatches>0;
+  const groupMatch=f==="all"||f===code;
+  const visible=familyMatch&&groupMatch;
+  branch.style.display=visible?"":"none";
+  if(visible){shown++; if(q)family.open=true;}
+ });
+ document.getElementById("empty").style.display=shown?"none":"block";
 }
-document.getElementById("q").addEventListener("input",draw);
-document.getElementById("group").addEventListener("change",draw);
-draw();
+search.addEventListener("input",applyFilter);
+filter.addEventListener("change",applyFilter);
+document.getElementById("expand").addEventListener("click",()=>document.querySelectorAll(".family").forEach(x=>x.open=true));
+document.getElementById("collapse").addEventListener("click",()=>document.querySelectorAll(".family").forEach(x=>x.open=false));
+applyFilter();
 </script>
-</body></html>
+</body>
+</html>
