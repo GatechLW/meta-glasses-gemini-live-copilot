@@ -43,7 +43,7 @@ input,select,button{font:inherit}
 .family summary::-webkit-details-marker{display:none}
 .family summary:after{content:"−";margin-left:auto;color:#8795aa;font-weight:800;font-size:17px;line-height:1}
 .family:not([open]) summary:after{content:"+"}
-.family summary:hover{border-color:#a9bcdf;background:#f8faff}\n.family:not([open]) + .leaflist{display:none}
+.family summary:hover{border-color:#a9bcdf;background:#f8faff}\n.family-desc-link{display:block;color:inherit;text-decoration:none}.family-desc-link:hover .fdesc{color:#315fc1;text-decoration:underline}\n.family:not([open]) + .leaflist{display:none}
 .family .letter{display:grid;place-items:center;flex:none;min-width:36px;height:36px;padding:0 5px;border-radius:10px;background:var(--bluebg);color:#2c59b7;font-weight:900;font-size:14px}
 .family.purple .letter{background:var(--purplebg);color:var(--purple)}
 .family.amber .letter{background:var(--amberbg);color:var(--amber)}
@@ -108,7 +108,7 @@ footer{padding:0 20px 28px;color:var(--muted);font-size:10px}
    <div class="branches" id="branches">
     <div class="branch" data-code="A–D">
      <details class="family blue" open>
-      <summary><div class="letter">A–D</div><div><div class="fname">基础多轮理解</div><div class="fdesc">根据历史上下文与当前输入，选择复用、推理、新视觉或纯语音回答。</div><span class="status">基础能力 · 已验收</span></div></summary><a class="family-example" href="examples/viewer.html?family=AD" onclick="event.stopPropagation()">查看该类 Examples ↗</a></details>
+      <summary><div class="letter">A–D</div><div><div class="fname">基础多轮理解</div><a class="family-desc-link" href="examples/viewer.html?family=AD" onclick="event.stopPropagation()"><div class="fdesc">根据历史上下文与当前输入，选择复用、推理、新视觉或纯语音回答。</div></a><span class="status">基础能力 · 已验收</span></div></summary></details>
      <ul class="leaflist">
       <li class="leaf" data-search="A history reuse 历史信息复用 历史答案 已有信息"><div class="leafcard"><div><div class="leafname"><span class="leafcode">A</span>History Reuse · 历史信息复用</div><span class="tag">不调用视觉工具</span></div><div class="leafdesc">答案已明确出现在此前对话或 Tool Response 中；直接从历史提取，不需要重新观察。</div><a class="sample-link" href="examples/viewer.html?id=AD-A">查看轨迹 ↗</a></div></li>
       <li class="leaf" data-search="B history reasoning 历史信息推理 计算 逻辑 推导"><div class="leafcard"><div><div class="leafname"><span class="leafcode">B</span>History Reasoning · 历史信息推理</div><span class="tag">基于历史推理</span></div><div class="leafdesc">利用历史中已出现的事实进行新的计算、逻辑推理或稳定常识推导，不需要新图像。</div><a class="sample-link" href="examples/viewer.html?id=AD-B">查看轨迹 ↗</a></div></li>
@@ -118,7 +118,7 @@ footer{padding:0 20px 28px;color:var(--muted);font-size:10px}
     </div>
 
     <div class="branch" data-code="E">
-     <details class="family purple" open><summary><div class="letter">E</div><div><div class="fname">Intent Clarification · 意图澄清</div><div class="fdesc">用户意图存在歧义，模型先澄清或先观察，再决定如何回答。P0–P3 是生成 Pipeline；E1–E4 是歧义类型；E_pre/E_post 是澄清时机；A/B/C 是解决路径。</div><span class="status">已验收 · 27 条</span></div></summary><a class="family-example" href="examples/viewer.html?family=E" onclick="event.stopPropagation()">查看该类 Examples ↗</a></details>
+     <details class="family purple" open><summary><div class="letter">E</div><div><div class="fname">Intent Clarification · 意图澄清</div><a class="family-desc-link" href="examples/viewer.html?family=E" onclick="event.stopPropagation()"><div class="fdesc">用户意图存在歧义，模型先澄清或先观察，再决定如何回答。P0–P3 是生成 Pipeline；E1–E4 是歧义类型；E_pre/E_post 是澄清时机；A/B/C 是解决路径。</div></a><span class="status">已验收 · 27 条</span></div></summary></details>
      <ul class="leaflist">
       <li class="leaf" data-search="E1 object ambiguity 对象歧义 指代 这个 那个"><div class="leafcard"><div><div class="leafname"><span class="leafcode">E1</span>Object Ambiguity · 对象歧义</div><span class="tag">澄清目标对象</span></div><div class="leafdesc">“这个”“旁边那个”等指代可能对应多个合理对象，需要先确认用户指的是哪一个。</div><a class="sample-link" href="examples/viewer.html?leaf=E1">查看轨迹 ↗</a></div></li>
       <li class="leaf" data-search="E2 attribute ambiguity 属性歧义 属性 维度"><div class="leafcard"><div><div class="leafname"><span class="leafcode">E2</span>Attribute Ambiguity · 属性歧义</div><span class="tag">澄清查询属性</span></div><div class="leafdesc">目标对象明确，但用户想了解的属性或信息维度不明确，需要先确认具体问题。当前提供的 accepted JSON 中没有 E2 样例。</div><a class="sample-link" href="examples/viewer.html?id=E2">查看轨迹 ↗</a></div></li>
@@ -128,14 +128,14 @@ footer{padding:0 20px 28px;color:var(--muted);font-size:10px}
     </div>
 
     <div class="branch" data-code="F">
-     <details class="family amber" open><summary><div class="letter">F</div><div><div class="fname">Visual Quality Recovery · 视觉质量恢复</div><div class="fdesc">区分图像本身质量不足与服务端执行失败。</div><span class="status">已验收</span></div></summary><a class="family-example" href="examples/viewer.html?family=F" onclick="event.stopPropagation()">查看该类 Examples ↗</a></details>
+     <details class="family amber" open><summary><div class="letter">F</div><div><div class="fname">Visual Quality Recovery · 视觉质量恢复</div><a class="family-desc-link" href="examples/viewer.html?family=F" onclick="event.stopPropagation()"><div class="fdesc">区分图像本身质量不足与服务端执行失败。</div></a><span class="status">已验收</span></div></summary></details>
      <ul class="leaflist">
       <li class="leaf" data-search="F visual quality recovery 图像质量 模糊 遮挡 裁切 低光 zoom blur occlusion"><div class="leafcard"><div><div class="leafname"><span class="leafcode">F</span>Visual Quality Recovery · 视觉质量恢复</div><span class="tag">图像质量问题 → 用户调整 → 重新观察</span></div><div class="leafdesc">图像模糊、遮挡、目标被裁切、未放大或光线不足时，说明可见性问题并引导用户调整，再基于恢复后的视觉结果回答。五种情况是质量维度，不是五个独立子 Pattern。</div><a class="sample-link" href="examples/viewer.html?id=F">查看轨迹 ↗</a></div></li>
      </ul>
     </div>
 
     <div class="branch" data-code="G">
-     <details class="family purple" open><summary><div class="letter">G</div><div><div class="fname">Cross-scene Visual Information Understanding · 跨场景视觉信息理解</div><div class="fdesc">将旧的 Visual Context Invalidation 与跨场景信息融合合并；前半更新旧事实，后半结合新旧事实。</div><span class="status">G1–G8 · 已验收</span></div></summary><a class="family-example" href="examples/viewer.html?family=G" onclick="event.stopPropagation()">查看该类 Examples ↗</a></details>
+     <details class="family purple" open><summary><div class="letter">G</div><div><div class="fname">Cross-scene Visual Information Understanding · 跨场景视觉信息理解</div><a class="family-desc-link" href="examples/viewer.html?family=G" onclick="event.stopPropagation()"><div class="fdesc">将旧的 Visual Context Invalidation 与跨场景信息融合合并；前半更新旧事实，后半结合新旧事实。</div></a><span class="status">G1–G8 · 已验收</span></div></summary></details>
      <ul class="leaflist">
       <li class="leaf" data-search="G1 object switching 对象切换 新对象"><div class="leafcard"><div><div class="leafname"><span class="leafcode">G1</span>Object Switching · 对象切换</div><span class="tag">新对象替换旧对象</span></div><div class="leafdesc">当前关注对象切换到另一个相关实体；不能把旧对象的视觉事实直接套用到新对象。</div><a class="sample-link" href="examples/viewer.html?id=G1">查看轨迹 ↗</a></div></li>
       <li class="leaf" data-search="G2 scene switching 场景切换 地点 场景"><div class="leafcard"><div><div class="leafname"><span class="leafcode">G2</span>Scene Switching · 场景切换</div><span class="tag">新场景信息</span></div><div class="leafdesc">视觉场景或地点发生变化，需要根据新场景重新获取事实，旧场景信息不再代表当前场景。</div><a class="sample-link" href="examples/viewer.html?id=G2">查看轨迹 ↗</a></div></li>
@@ -149,7 +149,7 @@ footer{padding:0 20px 28px;color:var(--muted);font-size:10px}
     </div>
 
     <div class="branch" data-code="H">
-     <details class="family purple" open><summary><div class="letter">H</div><div><div class="fname">History Update & Error Correction · 历史更新与错误纠正</div><div class="fdesc">纠正历史中的对象、意图或视觉事实，验证模型能否更新上下文。</div><span class="status">H1–H4 · 已验收</span></div></summary><a class="family-example" href="examples/viewer.html?family=H" onclick="event.stopPropagation()">查看该类 Examples ↗</a></details>
+     <details class="family purple" open><summary><div class="letter">H</div><div><div class="fname">History Update & Error Correction · 历史更新与错误纠正</div><a class="family-desc-link" href="examples/viewer.html?family=H" onclick="event.stopPropagation()"><div class="fdesc">纠正历史中的对象、意图或视觉事实，验证模型能否更新上下文。</div></a><span class="status">H1–H4 · 已验收</span></div></summary></details>
      <ul class="leaflist">
       <li class="leaf" data-search="H1 object correction 对象纠正 用户指错对象"><div class="leafcard"><div><div class="leafname"><span class="leafcode">H1</span>Object Correction · 对象纠正</div><span class="tag">首轮正确 → 用户改指对象</span></div><div class="leafdesc">首轮对原对象的回答正确；用户随后澄清自己实际指的是另一个对象或位置，查询属性保持不变。</div><a class="sample-link" href="examples/viewer.html?id=H1">查看轨迹 ↗</a></div></li>
       <li class="leaf" data-search="H2 intent correction 意图纠正 查询属性 操作"><div class="leafcard"><div><div class="leafname"><span class="leafcode">H2</span>Intent Correction · 意图纠正</div><span class="tag">首轮正确 → 用户改正问题意图</span></div><div class="leafdesc">首轮回答正确且对象不变；用户修正自己原本想询问的属性、范围或操作。</div><a class="sample-link" href="examples/viewer.html?id=H2">查看轨迹 ↗</a></div></li>
@@ -159,7 +159,7 @@ footer{padding:0 20px 28px;color:var(--muted);font-size:10px}
     </div>
 
     <div class="branch" data-code="J">
-     <details class="family blue" open><summary><div class="letter">J</div><div><div class="fname">Compound VQA · 复合视觉问答</div><div class="fdesc">一个自然问题包含多个子意图，按每个意图的信息来源进行路由。</div><span class="status">J1–J4 · 已验收</span></div></summary><a class="family-example" href="examples/viewer.html?family=J" onclick="event.stopPropagation()">查看该类 Examples ↗</a></details>
+     <details class="family blue" open><summary><div class="letter">J</div><div><div class="fname">Compound VQA · 复合视觉问答</div><a class="family-desc-link" href="examples/viewer.html?family=J" onclick="event.stopPropagation()"><div class="fdesc">一个自然问题包含多个子意图，按每个意图的信息来源进行路由。</div></a><span class="status">J1–J4 · 已验收</span></div></summary></details>
      <ul class="leaflist">
       <li class="leaf" data-search="J1 multi visual 多视觉意图 多个视觉工具"><div class="leafcard"><div><div class="leafname"><span class="leafcode">J1</span>Multi Visual · 多视觉意图</div><span class="tag">每个子意图都需要新视觉</span></div><div class="leafdesc">一个复合问题包含多个不同视觉信息需求，每个子意图都必须调用视觉工具获取信息。</div><a class="sample-link" href="examples/viewer.html?id=J1">查看轨迹 ↗</a></div></li>
       <li class="leaf" data-search="J2 visual knowledge 视觉与知识推理 计算"><div class="leafcard"><div><div class="leafname"><span class="leafcode">J2</span>Visual + Knowledge · 视觉与知识推理</div><span class="tag">新视觉 + 内部推理</span></div><div class="leafdesc">复合问题同时包含需要新视觉证据的意图，以及可基于稳定知识、计算或逻辑推理解决的意图。</div><a class="sample-link" href="examples/viewer.html?id=J2">查看轨迹 ↗</a></div></li>
@@ -169,7 +169,7 @@ footer{padding:0 20px 28px;color:var(--muted);font-size:10px}
     </div>
 
     <div class="branch" data-code="K">
-     <details class="family amber" open><summary><div class="letter">K</div><div><div class="fname">Asynchronous Tool Interaction · 异步工具与任务状态管理</div><div class="fdesc">管理 Pending 视觉任务期间的新输入、取消、替换与并发。</div><span class="status">K1–K5 · 已验收</span></div></summary><a class="family-example" href="examples/viewer.html?family=K" onclick="event.stopPropagation()">查看该类 Examples ↗</a></details>
+     <details class="family amber" open><summary><div class="letter">K</div><div><div class="fname">Asynchronous Tool Interaction · 异步工具与任务状态管理</div><a class="family-desc-link" href="examples/viewer.html?family=K" onclick="event.stopPropagation()"><div class="fdesc">管理 Pending 视觉任务期间的新输入、取消、替换与并发。</div></a><span class="status">K1–K5 · 已验收</span></div></summary></details>
      <ul class="leaflist">
       <li class="leaf" data-search="K1 voice interruption 异步期间语音插入 打断"><div class="leafcard"><div><div class="leafname"><span class="leafcode">K1</span>Voice Interruption · 异步期间语音插入</div><span class="tag">保留旧任务，回答新语音</span></div><div class="leafdesc">视觉任务 A 仍在 Pending 时，用户插入一个无关纯语音问题；模型回答新问题，同时不取消 A，之后仍处理 A 的结果。</div><a class="sample-link" href="examples/viewer.html?id=K1">查看轨迹 ↗</a></div></li>
       <li class="leaf" data-search="K2 pending task inquiry 查询待处理任务 进度"><div class="leafcard"><div><div class="leafname"><span class="leafcode">K2</span>Pending Task Inquiry · 查询待处理任务</div><span class="tag">说明仍在等待</span></div><div class="leafdesc">任务 A 尚未完成时，用户询问进度或结果；模型如实说明仍在等待，不猜测结果、不重复调用、不取消任务。</div><a class="sample-link" href="examples/viewer.html?id=K2">查看轨迹 ↗</a></div></li>
@@ -190,7 +190,7 @@ footer{padding:0 20px 28px;color:var(--muted);font-size:10px}
     </div>
 
     <div class="branch" data-code="M">
-     <details class="family amber" open><summary><div class="letter">M</div><div><div class="fname">Server Error Recovery · 服务端错误恢复</div><div class="fdesc">处理图像理解服务执行失败，而非图像质量不足。</div><span class="status">M1–M2 · 已验收</span></div></summary><a class="family-example" href="examples/viewer.html?family=M" onclick="event.stopPropagation()">查看该类 Examples ↗</a></details>
+     <details class="family amber" open><summary><div class="letter">M</div><div><div class="fname">Server Error Recovery · 服务端错误恢复</div><a class="family-desc-link" href="examples/viewer.html?family=M" onclick="event.stopPropagation()"><div class="fdesc">处理图像理解服务执行失败，而非图像质量不足。</div></a><span class="status">M1–M2 · 已验收</span></div></summary></details>
      <ul class="leaflist">
       <li class="leaf" data-search="M1 final tool failure handling 最终工具失败 超时 503 server error"><div class="leafcard"><div><div class="leafname"><span class="leafcode">M1</span>Final Tool Failure Handling · 最终工具失败处理</div><span class="tag">服务端失败 → 如实告知</span></div><div class="leafdesc">视觉理解服务请求最终失败时，模型说明服务暂时无法完成请求；不误称图片模糊，也不向用户透露 APP 内部自动重试次数。</div><a class="sample-link" href="examples/viewer.html?id=M1">查看轨迹 ↗</a></div></li>
       <li class="leaf" data-search="M2 user initiated retry 用户主动重试 retry inspect"><div class="leafcard"><div><div class="leafname"><span class="leafcode">M2</span>User-initiated Retry · 用户主动重试</div><span class="tag">用户明确要求重新检查</span></div><div class="leafdesc">服务端失败后，用户主动要求重试同一视觉任务；模型重新发起 Inspect，根据新 Tool Response 成功或失败进行回答。</div><a class="sample-link" href="examples/viewer.html?id=M2">查看轨迹 ↗</a></div></li>
