@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WearVQA Pattern Atlas · Speech Agent + Vision Tool Calling</title>
+<style>
+:root{--bg:#f5f7fb;--paper:#fff;--ink:#172235;--muted:#66758a;--line:#e3e9f1;--blue:#315fce;--blue2:#eaf0ff;--green:#16784e;--greenbg:#e8f6ee;--purple:#7050a8;--purplebg:#f2edfb;--amber:#946200;--amberbg:#fff5dc;--red:#ae3b37;--redbg:#fff0ed;--shadow:0 10px 28px rgba(28,43,67,.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif}
+header{background:linear-gradient(120deg,#101b30,#1d3155 68%,#284c83);color:#fff;padding:36px 22px 32px}
+.hero{max-width:1240px;margin:auto}.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#b9c9e6;font-weight:800}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.13;letter-spacing:-.035em;margin:10px 0}.lead{font-size:15px;color:#d7e1f1;max-width:800px}
+.metrics{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.metric{min-width:132px;padding:10px 13px;border:1px solid #ffffff2c;background:#ffffff10;border-radius:12px}.metric b{font-size:23px;display:block}.metric span{font-size:11px;color:#cad7eb}
+main{max-width:1240px;margin:auto;padding:22px 18px 60px}
+.section{margin:22px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:12px}.section-head h2{margin:0;font-size:21px;letter-spacing:-.02em}.section-head p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:17px}
+.callout{border-left:4px solid var(--blue);background:#edf3ff;border-radius:0 12px 12px 0;padding:13px 15px;color:#29446f}.callout strong{color:#193a73}
+.flow{display:grid;grid-template-columns:1fr 44px 1.25fr 44px 2.4fr;gap:8px;align-items:center}
+.flowbox{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff;min-height:90px}.flowbox strong{display:block;font-size:13px;margin-bottom:4px}.flowbox small{color:var(--muted);font-size:11px}.flowbox.base{background:var(--blue2);border-color:#cbd8fb}.flowbox.out{background:#f8faff}.arrow{text-align:center;font-size:24px;color:#8b9bb1}
+.branchgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.branch{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fbfcfe}.branch b{font-size:13px}.branch small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:99px;font-size:11px;font-weight:750;background:#eef2f7;color:#526176}.pill.green{background:var(--greenbg);color:var(--green)}.pill.blue{background:var(--blue2);color:var(--blue)}.pill.purple{background:var(--purplebg);color:var(--purple)}.pill.amber{background:var(--amberbg);color:var(--amber)}.pill.red{background:var(--redbg);color:var(--red)}
+.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:12px 0}.search{flex:1;min-width:220px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}.filter{border:1px solid var(--line);background:#fff;padding:9px 12px;border-radius:10px;font:inherit;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.family{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);scroll-margin-top:18px}.family[hidden]{display:none}.familytop{display:flex;gap:12px;align-items:flex-start;padding:15px 16px 12px}.letter{width:42px;height:42px;border-radius:12px;background:#edf2fc;color:#244fba;display:grid;place-items:center;font-weight:900;font-size:19px;flex:none}.family h3{margin:0;font-size:16px}.familydesc{margin:3px 0 0;color:var(--muted);font-size:12px}.familymeta{margin-left:auto;white-space:nowrap}
+.subs{padding:0 16px 15px;display:grid;grid-template-columns:1fr 1fr;gap:8px}.sub{border:1px solid #e9edf3;border-radius:10px;padding:10px;background:#fcfdff}.subhead{display:flex;align-items:center;gap:7px;margin-bottom:4px}.code{font-weight:900;color:#244fba;font-size:12px}.sub strong{font-size:12px}.sub p{margin:0;color:#58677b;font-size:11px;line-height:1.5}.familyfoot{border-top:1px solid var(--line);padding:9px 16px;background:#fafbfd;color:var(--muted);font-size:11px}
+.details{display:flex;gap:9px;flex-wrap:wrap;margin-top:9px}.details span{font-size:11px;color:#526176;background:#f0f3f7;padding:4px 7px;border-radius:7px}
+.relations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.relation{padding:12px;border:1px solid var(--line);border-radius:11px;background:#fff}.relation b{display:block;margin-bottom:4px}.relation p{margin:0;color:var(--muted);font-size:12px}.pair{color:var(--blue);font-weight:850}
+.notincluded{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.notcard{padding:12px;border:1px dashed #d6dce5;border-radius:11px;background:#fbfcfd}.notcard b{display:block;font-size:12px}.notcard p{margin:4px 0 0;color:var(--muted);font-size:11px}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.timeitem{padding:11px;border-radius:10px;background:#f7f9fc;border:1px solid var(--line)}.timeitem b{display:block;font-size:12px}.timeitem span{font-size:11px;color:var(--muted)}
+footer{max-width:1240px;margin:0 auto;padding:0 18px 30px;color:var(--muted);font-size:11px}
+@media(max-width:900px){.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);line-height:22px}.branchgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){main{padding:14px 10px 40px}.grid,.relations{grid-template-columns:1fr}.subs{grid-template-columns:1fr}.notincluded{grid-template-columns:1fr}.timeline{grid-template-columns:repeat(2,1fr)}.familymeta{display:none}.section-head{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="hero">
+ <div class="eyebrow">WearVQA · Dataset Architecture Map · 2026.12</div>
+ <h1>Speech Agent + Vision Tool Calling<br>Pattern Atlas</h1>
+ <div class="lead">已完成并验收的数据构造体系总览。按能力目标梳理基础多轮、意图澄清、视觉质量恢复、跨场景理解、历史纠错、复合问题、异步任务与服务端错误恢复，并展示它们之间的关系。</div>
+ <div class="metrics">
+  <div class="metric"><b>8</b><span>核心模块</span></div>
+  <div class="metric"><b>34</b><span>具体子类型 / 变体</span></div>
+  <div class="metric"><b>0</b><span>独立 Pattern I</span></div>
+  <div class="metric"><b>已验收</b><span>本图所列核心模块</span></div>
+ </div>
+</div></header>
+<main>
+<section class="section">
+ <div class="section-head"><div><h2>01 · 总体结构</h2><p>从基础路由能力出发，扩展到不同类型的交互状态与恢复能力。</p></div><span class="pill green">已完成体系</span></div>
+ <div class="panel">
+  <div class="flow">
+   <div class="flowbox"><strong>输入资产</strong><small>原始图片 / Single-turn JSON / Multi-turn JSON</small></div>
+   <div class="arrow">→</div>
+   <div class="flowbox base"><strong>基础多轮 A–D</strong><small>历史复用 · 历史推理 · 新视觉 · 纯语音</small></div>
+   <div class="arrow">→</div>
+   <div class="branchgrid">
+    <div class="branch"><b>E · 意图澄清</b><small>请求前 / 工具后澄清</small></div>
+    <div class="branch"><b>F · 视觉质量恢复</b><small>模糊、遮挡、裁切、低光等</small></div>
+    <div class="branch"><b>G · 跨场景理解</b><small>更新旧事实 / 融合新旧事实</small></div>
+    <div class="branch"><b>H · 历史纠错</b><small>对象、意图、事实的更新</small></div>
+    <div class="branch"><b>J · 复合 VQA</b><small>多意图组合与分源路由</small></div>
+    <div class="branch"><b>K · 异步任务</b><small>Pending、取消、替换、并发</small></div>
+    <div class="branch"><b>M · 服务端错误恢复</b><small>最终失败 / 用户重试</small></div>
+    <div class="branch"><b>Benchmark</b><small>统一评测与训练验证（下一阶段）</small></div>
+   </div>
+  </div>
+  <div class="legend"><span class="pill blue">基础决策能力</span><span class="pill purple">上下文与场景变化</span><span class="pill amber">异常与任务生命周期</span><span class="pill green">已验收</span></div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="section-head"><div><h2>02 · Pattern 家族与子类型</h2><p>可搜索、筛选并展开查看每个子类型的目标与构造规则。</p></div></div>
+ <div class="toolbar">
+  <input class="search" id="q" placeholder="搜索 Pattern、子类型或能力关键词…">
+  <select class="filter" id="group"><option value="all">全部模块</option><option>A–D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>J</option><option>K</option><option>M</option></select>
+ </div>
+ <div class="grid" id="families"></div>
+</section>
+
+<section class="section">
+ <div class="section-head"><div><h2>03 · 模块之间的关系</h2><p>这些 Pattern 不是互斥分类，而是覆盖不同决策维度的组合。</p></div></div>
+ <div class="relations">
+  <div class="relation"><b><span class="pair">A–D → J</span>：基础意图组合</b><p>J 将历史复用、历史推理、新视觉与稳定知识组合成一个复合请求；J3 明确混合历史与新视觉，J4 只依赖历史。</p></div>
+  <div class="relation"><b><span class="pair">A–D → E</span>：澄清后的路由</b><p>E 先消除对象、属性、范围或任务意图歧义，再进入新视觉、历史复用或历史推理等处理路线。</p></div>
+  <div class="relation"><b><span class="pair">G ↔ H</span>：场景更新 vs 用户纠错</b><p>G 处理场景、对象或状态自然变化；H 处理原始对象/意图/视觉事实被明确纠正后的上下文更新。</p></div>
+  <div class="relation"><b><span class="pair">F ≠ M</span>：两种不同失败域</b><p>F 是图像本身的可见性/质量问题；M 是调用图像理解服务时的服务端执行问题。不能把服务超时归因于图片模糊。</p></div>
+  <div class="relation"><b><span class="pair">K ↔ M</span>：任务生命周期 vs 服务故障</b><p>K 管理尚未完成的异步任务、取消、替换和并发；M 管理已发生服务端失败后的告知与用户主动重试。</p></div>
+  <div class="relation"><b><span class="pair">H / G / K4-B</span>：历史事实依赖</b><p>H 验证纠错后上下文是否更新；G 验证跨场景事实如何更新或融合；K4-B 取消当前任务后，转而使用此前已交付的历史视觉事实。</p></div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="section-head"><div><h2>04 · 已讨论但未纳入已完成体系</h2><p>保留决策记录，避免把曾经提出的方向误计为已完成数据。</p></div></div>
+ <div class="notincluded">
+  <div class="notcard"><b>Pattern I · 独立家族</b><p>没有保留。跨场景融合方向已并入 G5–G8，最终统一在 G 家族。</p></div>
+  <div class="notcard"><b>Contrastive Routing / CR</b><p>曾建议 CR1–CR5；你认为 A–D 的多轮数据已覆盖相关能力，因此暂不单独构造。</p></div>
+  <div class="notcard"><b>Tool Result Robustness / R1–R3</b><p>曾建议冗长结果、部分缺失、多候选结果；你明确决定不做这组 Pattern。</p></div>
+  <div class="notcard"><b>K6 · 延迟结果交付</b><p>曾列入早期设想，但你明确暂不考虑 K6；最终保留 K1–K5。</p></div>
+  <div class="notcard"><b>Pattern L</b><p>曾用作 Contrastive Routing 的提议名称，不是已验收的独立 Pattern。</p></div>
+  <div class="notcard"><b>Pattern R</b><p>R1–R3 只是 Tool Result Robustness 的提议编号，不属于当前已完成数据集。</p></div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="section-head"><div><h2>05 · 关键构造决策与数据口径</h2><p>仅展示对最终 Pattern 定义有影响的已确认约束。</p></div></div>
+ <div class="panel">
+  <div class="timeline">
+   <div class="timeitem"><b>E · 意图澄清</b><span>27 条已验收样本；P0–P3 是构造 Pipeline，不是 E 的语义子类型。</span></div>
+   <div class="timeitem"><b>G · 跨场景理解</b><span>G1–G8；G1–G4 更新旧场景事实，G5–G8 融合新旧信息。已验收 76 条。</span></div>
+   <div class="timeitem"><b>H · 历史纠错</b><span>H1/H2 用首轮正确样本；H3/H4 用首轮错误样本。H3 直接采纳用户纠正，H4 保留视觉复核。</span></div>
+   <div class="timeitem"><b>J · 复合 VQA</b><span>每张图片随机分配一个 J 子类型；每图最多一条，失败跳过。</span></div>
+   <div class="timeitem"><b>K · 异步任务</b><span>K4-B 使用 Multi-turn 历史；其他子类型以 Single-turn 为起点。K5 的 A 先返回比例为 80%。</span></div>
+   <div class="timeitem"><b>M · 服务端恢复</b><span>APP 内部 Retry 对模型隐藏；M2 由用户明确发起同一视觉任务重试。</span></div>
+   <div class="timeitem"><b>F · 视觉质量恢复</b><span>使用原图模拟较差观察，再构造用户调整后的恢复；不代表真实重新采集了第二张图。</span></div>
+   <div class="timeitem"><b>统一验收</b><span>区分已生成、已验收、构造失败；不将建议中的 Pattern 算入完成数量。</span></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer>WearVQA · Speech Agent + Vision Tool Calling · Pattern Atlas。此页面总结的是当前已完成并验收的构造定义；未来如新增数据类别，应在确认后再更新本图。</footer>
+<script>
+const families=[
+{code:"A–D",name:"基础多轮理解",desc:"在固定静态图像与真实历史上下文中，决定复用历史、基于历史推理、重新获取视觉信息，或回答无关纯语音问题。",color:"blue",subs:[
+["A","History Reuse · 历史信息复用","完整答案已明确存在于此前用户/模型消息或 Tool Response 中；直接提取，不需要新推理或新视觉。"],
+["B","History Reasoning · 历史信息推理","使用历史中的具体事实或实体，进行新的计算、逻辑推理或稳定常识推导；不需要新图像。"],
+["C","New Visual · 新视觉信息获取","答案需要历史中没有、也无法推导的新视觉事实；调用 inspect_current_scene。"],
+["D","Pure Voice · 纯语音问题","独立、非视觉、与历史实体无关的问题；不调用视觉工具。"]
+],foot:"基础能力 · Single / Multi-turn。A/B 必须真正依赖历史；C 只取缺失的新视觉事实；D 不依赖历史或当前图像。"},
+{code:"E",name:"Intent Clarification · 意图澄清",desc:"用户表达存在自然歧义时，模型先澄清或先观察，再根据用户补充确定最终处理路线。",color:"purple",subs:[
+["E1","Object Ambiguity · 对象歧义","用户说的“这个/那个”可能指向多个合理对象。"],
+["E2","Attribute Ambiguity · 属性歧义","目标明确，但需要确认用户想问哪个属性或维度。"],
+["E3","Scope Ambiguity · 范围歧义","范围、数量口径或目标集合存在多个合理解释。"],
+["E4","Task Intent Ambiguity · 任务意图歧义","用户想执行的操作存在多种合理解释。"]
+],foot:"策略轴：E-A / E_pre = 先澄清再调用工具；E-B / E_post = 先调用视觉工具，再对工具仍无法消解的歧义进行澄清。E_pre 最终必须走 C；E_post 澄清后可走 A/B/C。P0–P3 是构造 Pipeline。已验收 27 条。"},
+{code:"F",name:"Visual Quality Recovery · 视觉质量恢复",desc:"视觉证据因图像质量不足而无法可靠回答；模型说明具体问题并引导用户调整，再重新获取可用结果。",color:"amber",subs:[
+["F","Quality Recovery","模拟 blur、occlusion、cut-off、not zoomed-in、low-light 五种质量问题；用户调整后，重新检查并基于恢复结果回答。"]
+],foot:"单一 Pattern，五种质量问题维度不是 F1–F5 子 Pattern。使用原始图像作为参考模拟先前较差观察；不是实际第二帧采集。"},
+{code:"G",name:"Cross-scene Visual Information Understanding · 跨场景视觉信息理解",desc:"把原先的 Visual Context Invalidation 与 Cross-scene Fusion 合并为一个家族。G1–G4 用新场景/状态更新旧事实；G5–G8 联合新旧视觉事实理解。",color:"purple",subs:[
+["G1","Object Switching · 对象切换","同一场景切换到另一个相关实体；旧对象的答案不能套用到新对象。"],
+["G2","Scene Switching · 场景切换","转到真实不同场景/地点，观察对应的新目标；旧场景事实失效。"],
+["G3","State Change · 状态变化","同一物体/场景发生合理的可变属性或状态变化；保留对象身份，更新状态事实。"],
+["G4","Reference Switching · 历史回指","先切换观察另一对象，再在后续问题中回指第一个对象；直接复用第一个对象的历史事实。"],
+["G5","Attribute Comparison · 属性比较","取得新目标的可比较属性，再结合旧目标事实进行比较；无需重复检查旧目标。"],
+["G6","Numerical Reasoning · 数值推理","从两个场景/目标的视觉结果取得数值，进行有意义的总和、差值、比例或单位成本计算。"],
+["G7","Information Completion · 信息互补","新问题同时依赖历史视觉事实与当前缺失视觉事实；只调用工具获取缺失部分，再合并回答。"],
+["G8","Decision Making · 综合决策","根据自然明确的目标/标准，结合新旧两个目标的视觉事实作选择或建议。"]
+],foot:"已验收 76 条。G1–G4：更新/切换；G5–G8：融合/综合理解。"},
+{code:"H",name:"History Update & Error Correction · 历史更新与错误纠正",desc:"处理历史中的对象、意图或视觉事实被纠正后，Speech Agent 是否真正更新上下文，避免继续沿用过期信息。",color:"purple",subs:[
+["H1","Object Correction · 对象纠正","首轮答案对原目标是正确的；用户纠正自己指的是另一个真实对象/位置，任务属性不变。"],
+["H2","Intent Correction · 意图纠正","首轮答案正确；同一物体不变，用户纠正原本想问的属性、范围或操作。"],
+["H3","Fact Correction · 用户事实纠正","首轮 Tool Response 有真实的具体错误；用户给出经原图和 GT 验证的正确事实。新版 H3 直接采纳用户纠正，不增加 Turn 2 视觉推理或视觉正确性 Judge。"],
+["H4","Self Correction · 模型自主纠错","首轮 Tool Response 有真实错误；用户要求重新核实但不提供答案。模型再次调用视觉工具，经过 Turn 2 视觉正确性 Judge，再用更新后的历史完成后续验证。"]
+],foot:"三轮上下文更新验证。首轮正确样本分配 H1/H2（50% / 50%）；首轮错误样本同时用于 H3 和 H4，不再在两者之间 50% 抽样。已完成 34 条。"},
+{code:"J",name:"Compound VQA · 复合视觉问答",desc:"一个自然口语问题包含多个有实质区别的子意图；模型要识别每个意图的信息来源，并只调用必要的视觉工具。",color:"blue",subs:[
+["J1","Multi Visual · 多视觉意图","至少两个不同视觉信息需求；每个意图都必须依赖新视觉信息，合并成一次工具请求。"],
+["J2","Visual + Knowledge · 视觉与知识推理","包含原始视觉意图，以及相关稳定常识、推理或计算；工具只获取缺失视觉事实。"],
+["J3","History + New Visual · 历史与新视觉","一个实质子意图必须使用历史已明确提供的事实，另一个子意图必须获取历史没有的新视觉事实；只检查缺失部分。"],
+["J4","History Reasoning · 历史复合推理","至少两个可回答子意图，使用历史事实复用或推理；不获取新视觉信息、不调用工具。"]
+],foot:"每张图片随机分配一个 J1–J4；每张图片最多生成一条轨迹，构造失败即跳过。J3 以 Single-turn 历史为源；J4 可用 Single / Multi-turn 历史。"},
+{code:"K",name:"Asynchronous Tool Interaction · 异步工具与任务状态管理",desc:"模型理解视觉工具任务处于 Pending 状态时，如何响应新的用户输入、取消任务、替换任务或并发处理。",color:"amber",subs:[
+["K1","Voice Interruption · 异步期间语音插入","视觉任务 A Pending 时，用户插入无关、可直接回答的纯语音问题；先回答新问题，之后交付 A 的结果。"],
+["K2","Pending Task Inquiry · 查询待处理任务","A Pending 时用户询问进度/结果是否就绪；如实说明仍在等待，不猜测、不重复调用、不取消，之后交付 A。"],
+["K3","Task Cancellation · 任务取消","A Pending 时用户明确取消；调用 cancel_pending_task 指向准确 call ID，确认取消；A 的迟到结果被 APP 抑制。"],
+["K4-A","Visual Replacement · 新视觉任务替换","一次推理同时生成 cancel_pending_task(A) 与 inspect_current_scene(C)；先取消旧任务，再执行新视觉任务。"],
+["K4-B","History Replacement · 历史问题替换","取消 Pending 任务 A，改为回答依赖此前已交付视觉历史的提问；只用公开历史，不再 inspect，也不生成等待话术。"],
+["K4-C","Voice Replacement · 纯语音问题替换","取消 Pending 任务 A，改为回答稳定常识类纯语音问题；不调用视觉工具。"],
+["K5","Concurrent Tool Calls · 并发视觉任务","保留 A，再新增视觉任务 B；两者都 Pending。A 先返回概率 80%，B 先返回概率 20%；无论谁先返回，都立即回答对应任务，不等待另一个。"]
+],foot:"最终保留 K1–K5（K4 拆为 A/B/C 三种替换路径），不做 K6。K4-B 是唯一必须以 Multi-turn JSON 为输入的子类型；其余从 Single-turn 起步。"},
+{code:"M",name:"Server Error Recovery · 服务端错误恢复",desc:"图像理解服务调用发生服务端执行失败时，模型如何如实告知用户，以及用户明确要求重试后的处理。",color:"amber",subs:[
+["M1","Final Tool Failure Handling · 最终工具失败处理","一次 inspect 调用最终返回服务端失败；模型说明图像理解服务请求/响应异常，不自行发起第三次调用，也不把问题归因于图像质量。"],
+["M2","User-initiated Retry · 用户主动重试","首次服务端失败后，用户明确要求重试同一个视觉任务；模型发起新的 inspect 调用，第二次成功则依据成功结果回答，仍失败则如实说明，不进行第三次调用。"]
+],foot:"APP 内部自动 Retry 对 Speech Agent 隐藏；用户不需要知道内部尝试次数。错误类型包括 request timeout、503、429、500、502、504、empty response、invalid response format。"}
+];
+const root=document.getElementById("families");
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function draw(){
+ const q=document.getElementById("q").value.trim().toLowerCase(),g=document.getElementById("group").value;
+ root.innerHTML=families.map(f=>{
+  const hay=[f.code,f.name,f.desc,f.foot,...f.subs.flat()].join(" ").toLowerCase();
+  if((g!=="all"&&f.code!==g)|| (q&&!hay.includes(q)))return "";
+  return `<article class="family" id="family-${esc(f.code)}">
+   <div class="familytop"><div class="letter">${esc(f.code)}</div><div><h3>${esc(f.name)}</h3><p class="familydesc">${esc(f.desc)}</p></div><div class="familymeta"><span class="pill green">已验收</span></div></div>
+   <div class="subs">${f.subs.map(s=>`<div class="sub"><div class="subhead"><span class="code">${esc(s[0])}</span><strong>${esc(s[1])}</strong></div><p>${esc(s[2])}</p></div>`).join("")}</div>
+   <div class="familyfoot">${esc(f.foot)}</div>
+  </article>`;
+ }).join("");
+}
+document.getElementById("q").addEventListener("input",draw);
+document.getElementById("group").addEventListener("change",draw);
+draw();
+</script>
+</body></html>
